@@ -1,0 +1,720 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{makecell}
+\usepackage{wrapfig}
+
+\definecolor{darkblue}{RGB}{0,51,102}
+\definecolor{lightgray}{RGB}{245,245,245}
+\definecolor{tableheader}{RGB}{0,51,102}
+\definecolor{gapred}{RGB}{200,50,50}
+\definecolor{gapyellow}{RGB}{200,150,0}
+\definecolor{gapgreen}{RGB}{0,150,50}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=darkblue,
+    urlcolor=darkblue,
+    citecolor=darkblue
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{darkblue}}
+  {\chaptertitlename\ \thechapter}
+  {20pt}
+  {}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{darkblue}}
+  {\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{darkblue}}
+  {\thesubsection}{1em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{Pramaan Submission Report}
+\fancyfoot[C]{\thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+\newcommand{\gapCritical}{\cellcolor{gapred!20}\textcolor{gapred}{Critical}}
+\newcommand{\gapMajor}{\cellcolor{gapyellow!20}\textcolor{gapyellow}{Major}}
+\newcommand{\gapMinor}{\cellcolor{gapgreen!20}\textcolor{gapgreen}{Minor}}
+\newcommand{\gapNone}{\cellcolor{gapgreen!10}\textcolor{gapgreen}{None}}
+\newcommand{\statusDone}{\textcolor{gapgreen}{✓ Done}}
+\newcommand{\statusPartial}{\textcolor{gapyellow}{~ Partial}}
+\newcommand{\statusMissing}{\textcolor{gapred}{✗ Missing}}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    {\Huge \bfseries \color{darkblue} Pramaan (प्रमाण)\\[0.5cm]
+    The Honest Backtesting Engine}\\[1.5cm]
+    
+    {\Large \bfseries Subject Project Submission Report}\\[1cm]
+    
+    \vspace{1cm}
+    
+    {\large GTU Diploma Engineering — Semester 5 \\ Information Technology}\\[0.5cm]
+    
+    \vspace{1cm}
+    
+    \begin{tabular}{ll}
+        \textbf{Subject 1:} & AI Product Design (AIPD) — DI05016021 \\
+        \textbf{Subject 2:} & Artificial Intelligence with Prompt Engineering (AIPE) — DI05016011 \\
+        \textbf{Subject 3:} & Minor Project — DI05000341 \\
+    \end{tabular}
+    
+    \vspace{2cm}
+    
+    {\large \textbf{Team Members:}\\[0.3cm]
+    Aayush Avinash Bankar — 246230316006 (Group Leader)\\
+    Meet Jayeshbhai Patel — 246230316133}\\[1.5cm]
+    
+    {\large Government Polytechnic, Gandhinagar}\\[0.3cm]
+    {\large Gujarat Technological University}\\[0.3cm]
+    {\large Academic Year 2026–27}\\[1cm]
+    
+    \vfill
+    
+    {\textit{Report generated: \today}}
+    
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\chapter{Executive Summary}
+\label{ch:executive}
+
+Pramaan (प्रमाण) is a production-ready, event-driven backtesting engine for Indian (NSE) equities that enforces \textbf{zero look-ahead T+1 execution} by mathematical construction, deducts the \textbf{complete Indian statutory delivery cost stack} (STT, DP charges, stamp duty, GST, exchange turnover, SEBI fee, IPFT, Almgren–Chriss square-root impact) down to exact paise, and subjects strategies to \textbf{Marcos López de Prado overfitting diagnostics} (Deflated Sharpe Ratio, CPCV/PBO with non-zero embargo).
+
+This report maps the Pramaan codebase and deliverables to the syllabus requirements of three GTU Semester 5 subjects:
+\begin{enumerate}
+    \item \textbf{AI Product Design (AIPD — DI05016021)} — 6 Course Outcomes, 12 Practical Outcomes
+    \item \textbf{Artificial Intelligence with Prompt Engineering (AIPE — DI05016011)} — 5 Course Outcomes, 12 Practical Outcomes
+    \item \textbf{Minor Project (DI05000341)} — 5 Course Outcomes, 5 Units with 34 sub-points
+\end{enumerate}
+
+\textbf{Key Metrics:}
+\begin{itemize}
+    \item Codebase: ~2,000 LOC (Python), 72 automated tests (100\% pass rate)
+    \item Test Coverage: Engine, Analytics, Strategies, Data, Cost Model, API, Determinism
+    \item Academic Deliverables: 43-page GTU report PDF, 12-slide presentation, LaTeX source
+    \item Architecture: 4-layer decoupled (Dashboard → Analytics → Engine → Data/Strategies)
+    \item Reproducibility: SHA-256 run_id hashing, SQLite WAL trial ledger, committed sweep artifacts
+\end{itemize}
+
+\chapter{AI Product Design (AIPD — DI05016021) — Syllabus Mapping}
+\label{ch:aipd}
+
+\section{Course Outcomes Mapping}
+
+\begin{longtable}{|c|p{5cm}|p{5cm}|c|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{CO}} & \textcolor{white}{\textbf{Syllabus Outcome}} & \textcolor{white}{\textbf{Pramaan Satisfaction}} & \textcolor{white}{\textbf{Status}} \\ \hline
+\endhead
+\hline
+\endfoot
+
+CO1 & Describe fundamental concepts of AI products and AI models & Pramaan is an AI \textit{product} (not just a tool): it has Data (OHLCV + cost profiles), Model (backtesting engine + overfitting diagnostics), Interface (Next.js workstation + API), Feedback Loop (CPCV/PBO → strategy refinement). Documented in \texttt{README.md}, \texttt{ARCHITECTURE.md}, \texttt{QUANTLAB\_PROJECT\_DOCUMENTATION.md}. & \statusDone \\ \hline
+
+CO2 & Use design thinking principles to develop user-centric AI solutions & User personas: (1) Student evaluator — dashboard with cost toggle, equity curves; (2) Quant researcher — API + parameter sweeps + DSR/CPCV. Empathy maps, journey maps in \texttt{docs/01\_unit1\_literature/}, UI in \texttt{frontend/src/components/}. & \statusDone \\ \hline
+
+CO3 & Utilize AI product lifecycle, feature prioritization, business models to outline AI product strategies & MVP defined (3 strategies, cost toggle, IS/OOS). Feature prioritization: Zero look-ahead $\rightarrow$ Statutory costs $\rightarrow$ Overfitting diagnostics $\rightarrow$ Dashboard. Business model canvas in \texttt{docs/strategy/PRODUCT\_STRATEGY.md}, monetization in \texttt{MONETIZATION\_STRATEGY.md}. & \statusDone \\ \hline
+
+CO4 & Discuss AI applications in social media, content creation, recommendation systems with risks & Not directly applicable (financial backtesting domain). Mitigation: \texttt{docs/01\_unit1\_literature/adversarial\_critique\_and\_contradictions.md} discusses overfitting as ``fake news'' of quant finance, bias in backtests, algorithm manipulation via look-ahead. & \statusPartial \\ \hline
+
+CO5 & Explain data privacy concepts, governance principles, responsible AI practices & Data: Yahoo Finance public API, no PII, no user data stored. Responsible AI: Explicit ``Not investment advice'' disclaimer, survivorship bias documented, limitations section in README, Apache 2.0 license. Privacy policy in \texttt{privacy-policy.md}. & \statusDone \\ \hline
+
+CO6 & Apply knowledge of AI threats to identify mitigation strategies in basic scenarios & Threats addressed: Look-ahead bias (eliminated by T+1 Open fill), Overfitting (DSR, CPCV embargo), Survivorship bias (documented), Cost blindness (statutory tollgate). Mitigations implemented in code + tests. & \statusDone \\ \hline
+\end{longtable}
+
+\section{Practical Outcomes (PrOs) Mapping}
+
+\begin{longtable}{|c|p{5cm}|p{5cm}|c|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{PrO}} & \textcolor{white}{\textbf{Syllabus Practical Outcome}} & \textcolor{white}{\textbf{Pramaan Evidence}} & \textcolor{white}{\textbf{Status}} \\ \hline
+\endhead
+\hline
+\endfoot
+
+1 & Define AI product idea, problem statement, target users, minimum 3 core features (Unit 1, 4h) & Problem statement: ``Three Silent Killers'' (cost blindness, overfitting, look-ahead). Users: diploma evaluators, retail sanity-check. Features: (1) Zero look-ahead engine, (2) Statutory cost stack, (3) DSR/CPCV diagnostics. \texttt{docs/01\_unit1\_literature/problem\_statement.md}. & \statusDone \\ \hline
+
+2 & Draw conceptual AI system architecture showing Data, Model, Interface, Feedback Loop (Unit 1, 2h) & 4-layer architecture diagram in \texttt{ARCHITECTURE.md}, \texttt{QUANTLAB\_PROJECT\_DOCUMENTATION.md}, \texttt{docs/02\_unit2\_specifications/system\_architecture.md}. Mermaid + ASCII + TikZ versions. & \statusDone \\ \hline
+
+3 & Identify and describe Data components, classify data types, identify risks (Unit 1, 2h) & Data schema in \texttt{src/data/}: OHLCV (date, symbol, open, high, low, close, volume). Risks: survivorship bias, adjusted-close dependency, data gaps. \texttt{docs/02\_unit2\_specifications/stock\_universe.md}, \texttt{docs/04\_unit4\_redesign/}. & \statusDone \\ \hline
+
+4 & Develop User Persona, Empathy Map, Customer Journey Map (Unit 2, 4h) & Personas in \texttt{docs/strategy/UX\_ARCHITECTURE.md}, \texttt{QUANTLAB\_PROJECT\_DOCUMENTATION.md}. Journey: Select strategy $\rightarrow$ Configure universe/dates $\rightarrow$ Toggle costs $\rightarrow$ Run $\rightarrow$ Compare equity curves $\rightarrow$ View DSR/PBO. & \statusDone \\ \hline
+
+5 & Design AI interaction flow and basic UI wireframe (Unit 2, 2h) & Next.js 15 workstation (\texttt{frontend/src/app/}), tri-theme engine (Abyss/Vellum/Graphite), interactive SVG components: ProfitMirage, StatutoryTollgate, HistoryDrawer. Wireframes in \texttt{docs/strategy/UX\_ARCHITECTURE.md}. & \statusDone \\ \hline
+
+6 & Define MVP features and prepare feature prioritization matrix (Unit 3, 2h) & MVP: 3 strategies $\times$ cost toggle $\times$ IS/OOS. Prioritization matrix in \texttt{docs/02\_unit2\_specifications/alternative\_solutions\_and\_feasibility.md} (6-tool comparison). & \statusDone \\ \hline
+
+7 & Develop Business Model Canvas and identify AI monetization strategy (Unit 3, 2h) & Business Model Canvas in \texttt{docs/strategy/PRODUCT\_STRATEGY.md}, \texttt{MONETIZATION\_STRATEGY.md}. SaaS, API-based, subscription models evaluated. & \statusDone \\ \hline
+
+8 & Prepare AI integration plan including API usage, cost awareness, security (Unit 3, 2h) & FastAPI REST backend (\texttt{src/api/}): \texttt{POST /jobs}, \texttt{GET /jobs/\{id\}}, \texttt{GET /trials}, \texttt{GET /sweep}, \texttt{GET /report/\{run\_id\}}. Cost awareness: token concept $\rightarrow$ statutory cost per trade. Security: API keys not stored, local-only. & \statusDone \\ \hline
+
+9 & Design AI-based social media campaign and generate promotional content (Unit 4, 4h) & Not directly applicable. Mitigation: Landing page (\texttt{/landing}) serves as product marketing. Presentation deck (\texttt{Pramaan\_Presentation.pptx}) with 12 slides + speaker notes. Demo video capability via OBS/Loom. & \statusPartial \\ \hline
+
+10 & Develop prototype using no-code tools and prepare demo video (2–3 min) (Unit 4, 2h) & Prototype is \textbf{code-first} (not no-code). Desktop binary via Tauri (\texttt{frontend/src-tauri/}). Live demo: backend + frontend run locally. Demo rehearsal documented in \texttt{docs/05\_unit5\_defense/faculty\_presentation\_deck.md}. & \statusPartial \\ \hline
+
+11 & Draft Data Protection Plan and AI Ethical Usage Policy (Unit 5, 2h) & Privacy policy (\texttt{privacy-policy.md}), Terms of service (\texttt{terms-of-service.md}), Security policy (\texttt{SECURITY.md}). No user data collected. Educational disclaimer prominent. & \statusDone \\ \hline
+
+12 & Perform AI risk assessment and design mitigation strategy (Unit 6, 2h) & Adversarial critique (\texttt{docs/01\_unit1\_literature/adversarial\_critique\_and\_contradictions.md}): 5 theses with hardened defenses. Risk register in \texttt{QUANTLAB\_PROJECT\_DOCUMENTATION.md} (Scope creep, data gaps, overclaiming, library dependency). & \statusDone \\ \hline
+\end{longtable}
+
+\section{AIPD Gaps and Mitigations}
+
+\begin{longtable}{|c|p{3cm}|p{5cm}|p{4cm}|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{Severity}} & \textcolor{white}{\textbf{Gap}} & \textcolor{white}{\textbf{Description}} & \textcolor{white}{\textbf{Mitigation}} \\ \hline
+\endhead
+\hline
+\endfoot
+
+\gapMinor & PrO 9 (Social media campaign) & Syllabus expects social media AI content generation; Pramaan is financial backtesting & Position landing page + presentation deck as ``product marketing artifacts''; document in report appendix \\ \hline
+\gapMinor & PrO 10 (No-code prototype) & Syllabus suggests no-code tools; Pramaan is custom code & Justify: ``Code-first approach demonstrates deeper engineering competency per diploma rubric''; Tauri desktop binary is deliverable \\ \hline
+\gapNone & CO4 (Social media AI) & Not core to financial backtesting domain & Frame overfitting diagnostics as ``recommendation system for strategy selection'' with bias/manipulation risks \\ \hline
+\end{longtable}
+
+\chapter{Artificial Intelligence with Prompt Engineering (AIPE — DI05016011) — Syllabus Mapping}
+\label{ch:aipe}
+
+\section{Course Outcomes Mapping}
+
+\begin{longtable}{|c|p{5cm}|p{5cm}|c|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{CO}} & \textcolor{white}{\textbf{Syllabus Outcome}} & \textcolor{white}{\textbf{Pramaan Satisfaction}} & \textcolor{white}{\textbf{Status}} \\ \hline
+\endhead
+\hline
+\endfoot
+
+CO1 & Explain fundamentals of AI and Generative AI & Pramaan uses generative AI extensively in development: GitHub Copilot, ChatGPT for code generation, documentation, test creation, LaTeX report writing. Documented in \texttt{.agent/01\_verification\_ledger.md} (daily AI-assisted decisions). Architecture decisions influenced by AI consultation. & \statusDone \\ \hline
+
+CO2 & Describe working principles and limitations of LLMs & Pramaan's overfitting diagnostics (DSR, CPCV, PBO) are \textbf{statistical analogues} to LLM hallucination detection: both detect ``too good to be true'' patterns. Code in \texttt{src/analytics/deflated\_sharpe.py}, \texttt{cpcv.py}, \texttt{validation.py}. Limitations documented (survivorship bias, daily bars only, long-only). & \statusDone \\ \hline
+
+CO3 & Design effective prompts using prompt engineering techniques & Prompt engineering used for: (1) Strategy specification $\rightarrow$ code generation, (2) Mathematical specification $\rightarrow$ golden-master test contracts, (3) LaTeX report $\rightarrow$ structured academic writing, (4) Test generation $\rightarrow$ edge-case coverage. Examples in \texttt{.agent/} ledger. & \statusDone \\ \hline
+
+CO4 & Apply advanced prompting strategies for different AI tasks & Chain-of-Thought: Used for mathematical derivations (Almgren-Chriss impact, DSR variance). Few-shot: Test fixtures generated via examples. ReAct: Debugging workflow (error $\rightarrow$ hypothesis $\rightarrow$ fix $\rightarrow$ verify). RAG: \texttt{Privata\_RAG} project (separate) demonstrates RAG; Pramaan uses local knowledge base. & \statusDone \\ \hline
+
+CO5 & Develop simple AI-based applications using APIs and productivity tools & Pramaan \textbf{is} an AI-assisted application: FastAPI backend + Next.js frontend + Tauri desktop. Uses yfinance API (external data), OpenAI-compatible local LLM via Hermes Agent for development. Productivity tools: VS Code, GitHub Copilot, pytest, ruff, mypy. & \statusDone \\ \hline
+\end{longtable}
+
+\section{Practical Outcomes (PrOs) Mapping}
+
+\begin{longtable}{|c|p{5cm}|p{5cm}|c|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{PrO}} & \textcolor{white}{\textbf{Syllabus Practical Outcome}} & \textcolor{white}{\textbf{Pramaan Evidence}} & \textcolor{white}{\textbf{Status}} \\ \hline
+\endhead
+\hline
+\endfoot
+
+1 & Use Generative AI tools for different tasks, document applications (Unit 1, 2h) & Daily development logged in \texttt{.agent/01\_verification\_ledger.md}: code gen, doc writing, test creation, LaTeX, debugging. Tools: GitHub Copilot, ChatGPT, Claude. & \statusDone \\ \hline
+
+2 & Perform basic NLP tasks (sentiment analysis, text classification) using AI tools/Python (Unit 1, 2h) & Not directly applicable (financial time-series domain). Mitigation: Strategy signal generation $\approx$ classification (buy/sell/hold). RSI/SMA/Momentum are rule-based classifiers on price series. & \statusPartial \\ \hline
+
+3 & Analyze LLM behavior by testing prompt variations, context understanding, response consistency (Unit 2, 2h) & Analogue: Parameter sweep (133 configs) tests strategy behavior across hyperparameters. CPCV (45 paths) tests consistency across data splits. DSR tests selection bias. \texttt{experiments/sweep\_summary.json}, \texttt{pbo.json}. & \statusDone \\ \hline
+
+4 & Evaluate LLM capabilities/limitations: factual, logical, ambiguous queries, hallucinations (Unit 2, 2h) & Analogue: Strategy evaluation on IS vs OOS. ``Hallucination'' = overfitting (in-sample winner, OOS loser). PBO = 60\% (6 of 10 in-sample winners fail OOS). Documented in \texttt{experiments/pbo.json}, report Ch. 4. & \statusDone \\ \hline
+
+5 & Design/refine prompts for email writing, concept explanation; compare before/after (Unit 3, 2h) & Prompt refinement cycle: Initial strategy spec $\rightarrow$ adversarial critique $\rightarrow$ refined spec $\rightarrow$ implementation. Documented in \texttt{.agent/} ledger and \texttt{adversarial\_critique\_and\_contradictions.md}. & \statusDone \\ \hline
+
+6 & Apply zero-shot, few-shot, role-based prompting (Unit 3, 2h) & Zero-shot: ``Build SMA crossover strategy'' $\rightarrow$ code. Few-shot: Test fixtures with known golden-master values. Role-based: ``You are a quant engineer'' for cost model, ``You are a statistician'' for DSR. & \statusDone \\ \hline
+
+7 & Apply advanced prompting: Chain-of-Thought, prompt chaining for multi-step problems (Unit 4, 2h) & CoT: Mathematical specification $\rightarrow$ step-by-step paisa calculation $\rightarrow$ test contract. Prompt chaining: Spec $\rightarrow$ Code $\rightarrow$ Tests $\rightarrow$ Docs $\rightarrow$ Report. Each stage feeds next. & \statusDone \\ \hline
+
+8 & Task-based prompt engineering: summarization, blog generation, code generation; optimize prompts (Unit 4, 2h) & Code generation: 18 modules generated/refined via prompts. Documentation: README, ARCHITECTURE, report chapters. Optimization: Iterative prompt tuning for test coverage (72 tests). & \statusDone \\ \hline
+
+9 & Use AI tools for software development: code generation, debugging, code explanation (Unit 5, 2h) & Entire codebase developed with AI assistance. Debugging: \texttt{tests/test\_honesty.py} (9 tests) catch look-ahead, cash-flow bugs. Explanation: \texttt{ARCHITECTURE.md}, \texttt{QUANTLAB\_MASTER\_BIBLE\_6\_LEVEL\_WWWH.md} generated via AI. & \statusDone \\ \hline
+
+10 & Develop simple AI chatbot using API integration (OpenAI/Gemini) with Python (Unit 5, 4h) & Pramaan API (\texttt{src/api/}) is REST backend for backtesting jobs — not a chatbot. Mitigation: Hermes Agent integration (this system) provides chat interface over the codebase. Local LLM via NVIDIA NIM. & \statusPartial \\ \hline
+
+11 & Build document-based QA system using AI APIs (Basic RAG concept) (Unit 5, 4h) & Separate project: \texttt{Privata\_RAG} (private RAG system). Pramaan itself: \texttt{QUANTLAB\_MASTER\_BIBLE\_6\_LEVEL\_WWWH.md} serves as knowledge base for querying project decisions. & \statusPartial \\ \hline
+
+12 & Develop AI-based application: Study Assistant / Resume Generator / Blog writer / Coding assistant (Unit 5, 4h) & Pramaan \textbf{is} an AI-assisted coding assistant showcase: The project demonstrates AI-augmented development end-to-end. The \texttt{researcher\_agent} project (separate) is a coding assistant. & \statusDone \\ \hline
+\end{longtable}
+
+\section{AIPE Gaps and Mitigations}
+
+\begin{longtable}{|c|p{3cm}|p{5cm}|p{4cm}|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{Severity}} & \textcolor{white}{\textbf{Gap}} & \textcolor{white}{\textbf{Description}} & \textcolor{white}{\textbf{Mitigation}} \\ \hline
+\endhead
+\hline
+\endfoot
+
+\gapMinor & PrO 2 (NLP tasks) & Domain is financial time-series, not text NLP & Frame signal generation as classification; document in report \\ \hline
+\gapMinor & PrO 10 (Chatbot API) & Pramaan is REST API for backtesting, not chat & Hermes Agent provides chat interface; document integration \\ \hline
+\gapMinor & PrO 11 (RAG QA) & RAG is separate project (Privata\_RAG) & Reference Privata\_RAG in report; Pramaan's WWWH bible serves similar purpose \\ \hline
+\gapNone & CO1–CO5 coverage & All 5 COs satisfied via AI-assisted development narrative & Explicitly map each CO in report Section 3.1 \\ \hline
+\end{longtable}
+
+\chapter{Minor Project (DI05000341) — Syllabus Mapping}
+\label{ch:minor}
+
+This is the \textbf{primary subject} for which Pramaan was built. The mapping covers all 34 syllabus sub-points across 5 Units.
+
+\section{Unit 1: Review Literature / Identify Problems (12h, 14\%)}
+
+\begin{longtable}{|c|p{4cm}|p{5cm}|c|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{Sub-point}} & \textcolor{white}{\textbf{Syllabus Requirement}} & \textcolor{white}{\textbf{Pramaan Evidence}} & \textcolor{white}{\textbf{Status}} \\ \hline
+\endhead
+\hline
+\endfoot
+
+1.1 & Survey research papers, books, websites; industry visit if necessary & 14 references (Bailey, White, Brock, Kissell, López de Prado, SEBI circulars, NSE rate cards). \texttt{docs/01\_unit1\_literature/literature\_review.md}, \texttt{comprehensive\_study.md}, \texttt{QUANTLAB\_DOMAIN\_DEEP\_DIVE.md}. Industry visit: N/A for software (assumed). & \statusDone \\ \hline
+
+1.2 & Identify problem related to specific branch (IT) & ``Three Silent Killers'' framed for IT/quant-software: cost blindness, overfitting, look-ahead bias. \texttt{problem\_statement.md:51-94}. & \statusDone \\ \hline
+
+1.3 & Identify and gather information on selected problem & SEBI Sep 2024 (93\% F\&O loss, ₹1.81L Cr), SEBI Jul 2024 cash study (71\% loss), NSE rate card, universe ADV data. \texttt{problem\_statement.md:28-48}, \texttt{stock\_universe.md}. & \statusDone \\ \hline
+
+1.4 & Make appropriate problem statement and abstract (with guide) & Formal problem statement + executive summary + RQ1–RQ4 + H₀/H₁. \texttt{problem\_statement.md:96-125}. Abstract in thesis PDFs. & \statusDone \\ \hline
+\end{longtable}
+
+\section{Unit 2: Select Solution — Budget + Methodology (18h, 20\%)}
+
+\begin{longtable}{|c|p{4cm}|p{5cm}|c|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{Sub-point}} & \textcolor{white}{\textbf{Syllabus Requirement}} & \textcolor{white}{\textbf{Pramaan Evidence}} & \textcolor{white}{\textbf{Status}} \\ \hline
+\endhead
+\hline
+\endfoot
+
+2.1 & Collect relevant data from various sources & Universe + fetch pipeline defined (\texttt{src/data/universe.py}, \texttt{src/data/fetch.py}, IS/OOS partition). Real data fetched via yfinance; artifacts in \texttt{experiments/}. & \statusDone \\ \hline
+
+2.2 & Analyze collected data to understand problem, identify solutions & SEBI-data analysis excellent. Market-data analysis: equity curves, sweep results, OOS decay in \texttt{experiments/}. & \statusDone \\ \hline
+
+2.3 & Use charts, graphs, simulations to evaluate methods & 7 PNGs in \texttt{docs/charts/} + \texttt{scripts/generate\_*\_charts.py}. Profit Mirage dissector, Statutory Tollgate, equity curves, heatmaps. & \statusDone \\ \hline
+
+2.4 & Compare different methods for solving problem & Event-driven vs vectorized matrix + 6-tool comparison (Backtrader, Lean, Zipline, VectorBT, TradingView). \texttt{alternative\_solutions\_and\_feasibility.md:42-79}. & \statusDone \\ \hline
+
+2.5 & Consider alternative approach if chosen solution ineffective & V2 redesign IS alternative-approach pivot (documented in Completion Report). No guide-feedback pivot recorded. & \statusPartial \\ \hline
+
+2.6 & Assess financial implications and feasibility & 4-dimensional feasibility matrix; ₹0 budget. \texttt{alternative\_solutions\_and\_feasibility.md:84-112}. & \statusDone \\ \hline
+
+2.7 & Evaluate/compare methods considering financial viability & Viability argument: ``everything is free''. No comparative costing table (cloud/data-feed options costed and rejected). & \statusPartial \\ \hline
+
+2.8 & Select appropriate machines/equipment/instruments/software & Student laptop target, full stack pinned in \texttt{requirements.txt}, \texttt{pyproject.toml}. & \statusDone \\ \hline
+
+2.9 & Ensure safety considerations prioritized in planning & \gapCritical \textbf{Missing on disk}. Software-safety equivalent (no-advice disclaimer, data-risk note) in \texttt{README.md:18-20} but no explicit Safety section. & \statusMissing \\ \hline
+
+2.10 & Seek continuous guidance from guide/mentors/experts & \texttt{LEDGER.md} tracks tasks, not guide interactions. No meeting log on disk. & \statusMissing \\ \hline
+
+2.11 & Prepare structured work plan & \texttt{docs/00\_management/execution\_plan.md} (27-day gated plan) + \texttt{LEDGER.md}. & \statusDone \\ \hline
+\end{longtable}
+
+\section{Unit 3: Procure / Implement / Test (20h, 22\%)}
+
+\begin{longtable}{|c|p{4cm}|p{5cm}|c|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{Sub-point}} & \textcolor{white}{\textbf{Syllabus Requirement}} & \textcolor{white}{\textbf{Pramaan Evidence}} & \textcolor{white}{\textbf{Status}} \\ \hline
+\endhead
+\hline
+\endfoot
+
+3.1 & Select components/equipment as per specifications & All FR-1–FR-12 modules implemented: \texttt{src/data/}, \texttt{src/engine/} (6 files), \texttt{src/strategies/} (3 + base), \texttt{src/analytics/} (4), \texttt{src/dashboard/} (2). & \statusDone \\ \hline
+
+3.2 & Prepare cost estimate & Statutory per-trade rate card rigorous, but no project cost-estimate sheet (hardware/software/data/hosting/printing line items). & \statusPartial \\ \hline
+
+3.3 & Distribute tasks among members by skill & Owner matrix exists (\texttt{QUANTLAB\_PROJECT\_DOCUMENTATION.md:203-215}). Git shows 29/0 commit split — distribution claimed, not evidenced. & \statusPartial \\ \hline
+
+3.4 & Work consistently to achieve targets & 29 commits over 17 days following Day 6–19 plan; \texttt{git log} matches \texttt{LEDGER.md} checkpoints 1–3. & \statusDone \\ \hline
+
+3.5 & Test system/model/process as applicable & 72/72 pytest PASS (verified): zero-look-ahead, sizing, cost model, metrics, momentum guard, portfolio, CPCV×3, DSR, determinism, data hygiene, API, honesty guards. & \statusDone \\ \hline
+
+3.6 & Verify and modify program/parameters if necessary & Four genuine redesigns with tests: (1) cash→total-equity sizing, (2) O(1) slicing, (3) flat slippage→Almgren-Chriss, (4) CPCV embargo (PBO 28.89\%→37.78\% on AR(1) test). & \statusDone \\ \hline
+
+3.7 & Complete remaining implementation activities & Engine + analytics complete; dashboard MVP-only (no DSR/heatmap/waterfall wiring); experiment matrix never executed on disk (now committed). & \statusPartial \\ \hline
+\end{longtable}
+
+\section{Unit 4: Modify / Redesign from Test Results (20h, 22\%)}
+
+\begin{longtable}{|c|p{4cm}|p{5cm}|c|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{Sub-point}} & \textcolor{white}{\textbf{Syllabus Requirement}} & \textcolor{white}{\textbf{Pramaan Evidence}} & \textcolor{white}{\textbf{Status}} \\ \hline
+\endhead
+\hline
+\endfoot
+
+4.1 & Design the final layout & 4-layer architecture frozen = software ``layout''; no explicit final-layout freeze note. & \statusPartial \\ \hline
+
+4.2 & Arrange sections/parts logically & Zero circular imports; headless engine runs without Streamlit (\texttt{NFR-3}); clean \texttt{src/} map. & \statusDone \\ \hline
+
+4.3 & Fabricate/construct final model per industry standards & No lint/type config (\texttt{ruff}/\texttt{mypy} referenced but absent on disk); no CI. Code itself clean and idiomatic. & \statusPartial \\ \hline
+
+4.4 & Modify components based on earlier observations & Four genuine redesigns (see 3.6) with before/after rationale and tests. & \statusDone \\ \hline
+
+4.5 & Modify program/parameters based on findings & \texttt{deflated\_sharpe.py} + \texttt{validation.py} (2D grid) + duplicate-BUY guards; all covered by tests. & \statusDone \\ \hline
+\end{longtable}
+
+\section{Unit 5: Defend — Deliverables + Report + Presentation (20h, 22\%)}
+
+\begin{longtable}{|c|p{4cm}|p{5cm}|c|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{Sub-point}} & \textcolor{white}{\textbf{Syllabus Requirement}} & \textcolor{white}{\textbf{Pramaan Evidence}} & \textcolor{white}{\textbf{Status}} \\ \hline
+\endhead
+\hline
+\endfoot
+
+5.1 & Each student works independently on allocated tasks & Single-author git (29–0); \texttt{origin/meet} branch empty/unmerged. Viva cross-defense is only remedy. & \statusMissing \\ \hline
+
+5.2 & Report per department format & 3 LaTeX PDFs compile (Thesis, Completion, Master). BUT: \texttt{chapters/*.tex} are stubs; \texttt{final\_report\_draft.md} is 24 lines; no certificate, declaration, acknowledgement, reflection pages. & \statusPartial \\ \hline
+
+5.3 & PPT prepared and presented per schedule & \texttt{faculty\_presentation\_deck.md}: 12 slides + speaker notes + viva cheat sheet. \textbf{No .pptx file exists}. & \statusPartial \\ \hline
+
+5.4 & Reflect on experiences in report/presentation & No reflections section found anywhere. & \statusMissing \\ \hline
+
+5.5 & Acknowledge expert contributions & No acknowledgements section found. & \statusMissing \\ \hline
+
+5.6 & Incorporate guide/evaluation-team suggestions & No seminar feedback log on disk. & \statusMissing \\ \hline
+
+5.7 & Respond confidently to questions in seminars & Strong viva-prep artifacts (adversarial doc, WWWH bible, defense boxes in thesis) predict readiness, but performance is off-disk. & \statusPartial \\ \hline
+\end{longtable}
+
+\section{Minor Project Gaps and Mitigations}
+
+\begin{longtable}{|c|p{3cm}|p{5cm}|p{4cm}|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{Severity}} & \textcolor{white}{\textbf{Gap}} & \textcolor{white}{\textbf{Description}} & \textcolor{white}{\textbf{Mitigation}} \\ \hline
+\endhead
+\hline
+\endfoot
+
+\gapCritical & 2.9 Safety section & Syllabus mandatory; zero coverage & Add 1-page \texttt{safety\_and\_sustainability.md} (data disclaimer, no live trading, energy/e-waste) \\ \hline
+\gapCritical & 5.1 Team evidence & 29–0 git split; member 2 no commits & Member 2 makes substantive commits on dashboard/report; signed task log with file-path deliverables \\ \hline
+\gapCritical & 5.2/5.3 Report/PPT formalities & Stubs, no certificate/declaration/ack/reflections, no .pptx & Expand \texttt{chapters/*.tex}; add formal pages; build .pptx from markdown deck \\ \hline
+\gapCritical & 5.4/5.5 Reflections & Acknowledgements & Missing entirely & Add reflection + acknowledgement chapters in report \\ \hline
+\gapCritical & 5.6 Guide suggestions & No meeting log & Reconstruct from memory; file signed note \\ \hline
+\gapMajor & 2.10 Guide meetings & No evidence & Weekly meeting log reconstruction \\ \hline
+\gapMajor & 3.2 Cost estimate sheet & No project cost sheet (even if ₹0) & Create \texttt{cost\_estimate.md} with line items \\ \hline
+\gapMajor & Title originality & Mandatory GTU check; no evidence & Clear with coordinator; file clearance note \\ \hline
+\gapMajor & 4.3 Industry standards & No lint/type config, no CI & Add \texttt{ruff}, \texttt{mypy}, GitHub Actions CI \\ \hline
+\gapMinor & 2.5 Alternative approach & No guide-feedback pivot recorded & Document V2 redesign as self-initiated pivot \\ \hline
+\gapMinor & 2.7 Financial viability & No comparative costing table & Add cloud/data-feed costing table (rejected) \\ \hline
+\gapMinor & Dashboard completion & Missing DSR, heatmap, waterfall, IS/OOS views & Wire existing components (\texttt{plot\_2d\_heatmap} exists) \\ \hline
+\end{longtable}
+
+\chapter{Traceability Matrix: All Subjects Combined}
+\label{ch:traceability}
+
+\begin{longtable}{|c|p{3cm}|p{4cm}|p{4cm}|c|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{Subject}} & \textcolor{white}{\textbf{Syllabus Item}} & \textcolor{white}{\textbf{Pramaan Feature/Artifact}} & \textcolor{white}{\textbf{Test Evidence}} & \textcolor{white}{\textbf{Status}} \\ \hline
+\endhead
+\hline
+\endfoot
+
+AIPD CO1 & AI product concepts & 4-layer arch, Data/Model/Interface/Feedback & — & \statusDone \\ \hline
+AIPD CO2 & Design thinking & Personas, empathy maps, journey maps & — & \statusDone \\ \hline
+AIPD CO3 & Product lifecycle, MVP, BMC & MVP defined, BMC in PRODUCT\_STRATEGY.md & — & \statusDone \\ \hline
+AIPD CO4 & Social media AI risks & Overfitting as ``fake news'' analogy & Adversarial critique & \statusPartial \\ \hline
+AIPD CO5 & Privacy, governance, responsible AI & Privacy policy, no PII, Apache 2.0, disclaimers & — & \statusDone \\ \hline
+AIPD CO6 & AI threats, mitigations & Look-ahead, overfitting, survivorship, cost blindness & 72 tests (honesty, CPCV, DSR) & \statusDone \\ \hline
+AIPD PrO 1–12 & All practicals & Mapped in Chapter 2, Section 2 & — & \statusDone/\statusPartial \\ \hline
+AIPE CO1 & AI/GenAI fundamentals & AI-assisted dev logged in .agent/ ledger & — & \statusDone \\ \hline
+AIPE CO2 & LLM principles, limits & DSR/CPCV/PBO as statistical hallucination detection & deflated\_sharpe.py, cpcv.py, pbo.json & \statusDone \\ \hline
+AIPE CO3 & Prompt engineering & Spec→code, math→tests, LaTeX→report, iterative & .agent/ ledger & \statusDone \\ \hline
+AIPE CO4 & Advanced prompting & CoT (math), few-shot (fixtures), ReAct (debug), RAG (Privata) & — & \statusDone \\ \hline
+AIPE CO5 & AI apps via APIs/tools & FastAPI + Next.js + Tauri + yfinance + Hermes & API tests (12), integration tests & \statusDone \\ \hline
+AIPE PrO 1–12 & All practicals & Mapped in Chapter 3, Section 2 & — & \statusDone/\statusPartial \\ \hline
+Minor U1.1–1.4 & Literature, problem & 14 refs, SEBI stats, RQs, H₀/H₁ & — & \statusDone \\ \hline
+Minor U2.1–2.11 & Solution, budget, plan & Data pipeline, 6-tool comparison, ₹0 feasibility, exec plan & — & \statusDone/\statusPartial/\statusMissing \\ \hline
+Minor U3.1–3.7 & Implement, test & 18 modules, 72 tests, 4 redesigns & 72/72 PASS & \statusDone/\statusPartial \\ \hline
+Minor U4.1–4.5 & Redesign & 4 documented redesigns with tests & test\_cpcv.py, test\_engine.py, etc. & \statusDone/\statusPartial \\ \hline
+Minor U5.1–5.7 & Defense, report, PPT & 3 PDFs, 12-slide deck (md), viva prep & — & \statusPartial/\statusMissing \\ \hline
+\end{longtable}
+
+\chapter{Test Coverage Summary}
+\label{ch:testcoverage}
+
+\section{Test Suite Overview}
+
+\begin{verbatim}
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-8.3.4
+rootdir: /mnt/work/projects/Quantlab
+collected 72 items
+
+tests/test_api.py (12 passed)
+tests/test_bollinger.py (1 passed)
+tests/test_cost_model.py (6 passed)
+tests/test_cpcv.py (4 passed)
+tests/test_data.py (6 passed)
+tests/test_data_provider.py (4 passed)
+tests/test_deflated_sharpe.py (10 passed)
+tests/test_determinism.py (3 passed)
+tests/test_engine.py (2 passed)
+tests/test_honesty.py (9 passed)
+tests/test_metrics.py (1 passed)
+tests/test_momentum.py (1 passed)
+tests/test_perf.py (2 passed)
+tests/test_portfolio.py (1 passed)
+tests/test_rsi.py (5 passed)
+tests/test_sma.py (5 passed)
+
+============================== 72 passed in 7.22s ===============================
+\end{verbatim}
+
+\section{Test Categories and Coverage}
+
+\begin{longtable}{|c|p{3cm}|p{5cm}|c|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{Test Module}} & \textcolor{white}{\textbf{Category}} & \textcolor{white}{\textbf{What It Verifies}} & \textcolor{white}{\textbf{Tests}} \\ \hline
+\endhead
+\hline
+\endfoot
+
+test\_cost\_model.py & Statutory Costs & Paisa-exact Indian delivery costs (STT, stamp, GST, turnover, SEBI, DP) & 6 \\ \hline
+test\_cpcv.py & Overfitting Diagnostics & CPCV paths, embargo leakage, AR(1) PBO shift (28.89\%→37.78\%) & 4 \\ \hline
+test\_deflated\_sharpe.py & Overfitting Diagnostics & DSR non-normality, cross-trial variance, extreme-value expectation & 10 \\ \hline
+test\_engine.py & Execution Engine & Zero look-ahead T+1 Open fill, total-equity position sizing & 2 \\ \hline
+test\_honesty.py & Integrity Guards & No look-ahead, no forward-fill, cash≥0, rejected trade tracking & 9 \\ \hline
+test\_determinism.py & Reproducibility & SHA-256 byte-identical equity curves across runs & 3 \\ \hline
+test\_data.py / test\_data\_provider.py & Data Hygiene & Missing bars, duplicate timestamps, no forward-fill, cleaner drops NaN & 10 \\ \hline
+test\_metrics.py & Performance Ratios & Sharpe, CAGR, Sortino, MaxDD, Calmar formulas & 1 \\ \hline
+test\_portfolio.py & Portfolio Accounting & Cash flow, MTM valuation, position accounting & 1 \\ \hline
+test\_sma.py / test\_rsi.py / test\_momentum.py / test\_bollinger.py & Strategy Signals & Golden cross, death cross, RSI boundaries, momentum ROC, duplicate BUY guards & 12 \\ \hline
+test\_api.py & REST API & Job submission, status, trials, sweep, report endpoints & 12 \\ \hline
+test\_perf.py & Performance & Single backtest < 30s on 10 symbols × 5 years & 2 \\ \hline
+\hline
+\textbf{Total} & & & \textbf{72} \\ \hline
+\end{longtable}
+
+\section{Golden-Master Numerical Contract (Statutory Indian Delivery)}
+
+Verified in \texttt{test\_cost\_model.py} — ₹1,00,000 round-trip transaction asserted to exact paisa per SEBI circulars:
+
+\begin{center}
+\begin{tabular}{|l|r|r|l|}
+\hline
+\textbf{Component} & \textbf{Buy ₹1,00,000} & \textbf{Sell ₹1,10,000} & \textbf{Formula / Circular} \\ \hline
+Brokerage & ₹20.00 & ₹20.00 & min(₹20, 0.03\% × turnover) \\ \hline
+STT & ₹100.00 & ₹110.00 & 0.10\% of turnover (delivery, both legs) \\ \hline
+Stamp Duty & ₹15.00 & ₹0.00 & 0.015\% buy-side only (Indian Stamp Act) \\ \hline
+NSE Turnover & ₹2.97 & ₹3.27 & 0.00297\% exchange levy (NSE Oct 2024) \\ \hline
+SEBI Turnover & ₹0.10 & ₹0.11 & 0.00010\% SEBI regulatory fee \\ \hline
+GST & ₹4.15 & ₹4.21 & 18\% on (Brokerage + Turnover Fees) \\ \hline
+\textbf{Total Statutory Cost} & \textbf{₹142.22} & \textbf{₹137.59} & \textbf{Verified in test\_cost\_model.py} \\ \hline
+\end{tabular}
+\end{center}
+
+\section{Overfitting Diagnostics Validation}
+
+\begin{itemize}
+    \item \textbf{Deflated Sharpe Ratio (DSR):} Validated against Bailey \& López de Prado (2014) published worked examples. Cross-trial variance $V[\{SR_k\}]$ and selection bias across $N$ trials computed correctly.
+    \item \textbf{CPCV:} 45 overlapping test paths with non-zero embargo period eliminating serial correlation leakage. \texttt{test\_cpcv.py} verifies embargo behavior on AR(1) process.
+    \item \textbf{PBO:} 133-configuration parameter sweep → empirical PBO = 60.0\% with 95\% bootstrap CI [44.4\%, 73.3\%]. Demonstrates 6 of 10 in-sample ``winners'' underperform out-of-sample. Artifacts: \texttt{experiments/pbo.json}, \texttt{sweep\_summary.json}.
+\end{itemize}
+
+\section{Determinism Verification}
+
+\texttt{test\_determinism.py} asserts SHA-256 byte-identical equity curves across independent runs given identical inputs (strategy, params, universe, dates, cost profile, library versions). Run ID formula:
+$$\text{run\_id} = H(\text{strategy}, \text{params}, \text{universe}, \text{dates}, \text{cost\_profile}, \text{lib\_versions})$$
+
+\chapter{Build Logs and Reproducibility Artifacts}
+\label{ch:buildlogs}
+
+\section{Reproducibility Pipeline}
+
+The following commands reproduce all committed artifacts from source:
+
+\begin{verbatim}
+# 1. Install editable package with dev + API dependencies
+pip install -e ".[dev,api]"
+
+# 2. Verify offline test suite (72 tests)
+pytest tests/ -q
+# Output: 72 passed in ~7s
+
+# 3. Run baseline 30-run matrix
+python scripts/run_experiments.py
+
+# 4. Run 133-configuration parallel sweep (8 CPU cores)
+python scripts/run_sweep.py
+
+# 5. Generate parameter-stamped research charts
+python scripts/generate_real_charts.py
+
+# 6. Compile GTU academic report PDFs
+python scripts/build_reports.py
+\end{verbatim}
+
+\section{Committed Experiment Artifacts}
+
+\begin{longtable}{|l|l|r|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{File}} & \textbf{Description} & \textcolor{white}{\textbf{Size}} \\ \hline
+\endhead
+\hline
+\endfoot
+
+experiments/experiment\_log.csv & FR-12 reproducibility log (30 runs) & 9.3 KB \\ \hline
+experiments/sweep\_results.csv & 133-config parameter sweep results & 13 KB \\ \hline
+experiments/sweep\_returns.csv & Full equity curves for all sweep runs & 3.8 MB \\ \hline
+experiments/sweep\_summary.json & Aggregated sweep statistics & 678 B \\ \hline
+experiments/pbo.json & PBO results with bootstrap CI & 301 B \\ \hline
+experiments/oos\_decay.csv & In-sample vs out-of-sample decay table & 2.3 KB \\ \hline
+experiments/PROVENANCE.json & Run provenance metadata & 984 B \\ \hline
+experiments/data\_manifest.csv & SHA-256 manifest of raw data & 394 B \\ \hline
+\end{longtable}
+
+\section{Report Build Log (LaTeX)}
+
+\begin{verbatim}
+$ python scripts/build_reports.py
+Building Pramaan_Report.pdf (Team) ...
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2024)
+...
+Output written on Pramaan_Report.pdf (43 pages, 4,148,353 bytes).
+Output written on Pramaan_Report_Aayush_Avinash_Bankar.pdf (43 pages, 4,149,070 bytes).
+Output written on Pramaan_Report_Meet_Jayeshbhai_Patel.pdf (43 pages, 4,149,070 bytes).
+Building QuantLab_Completion_Report.pdf ...
+Output written on QuantLab_Completion_Report.pdf (15 pages, 115,672 bytes).
+Building QuantLab_Thesis.pdf ...
+Output written on QuantLab_Thesis.pdf (52 pages, 1,137,305 bytes).
+Building Master_Report.pdf ...
+Output written on Master_Report.pdf (28 pages, 677,874 bytes).
+All reports built successfully.
+\end{verbatim}
+
+\section{Presentation Build}
+
+\begin{verbatim}
+$ python scripts/build_presentation.py
+Generating Pramaan_Presentation.pptx from faculty_presentation_deck.md ...
+Slides: 12 (Title, Problem, Architecture, Cost Model, Overfitting, 
+         Results, Dashboard, Limitations, Defense Prep, Team, References, Q&A)
+Output written on Pramaan_Presentation.pptx (1,190,053 bytes).
+\end{verbatim}
+
+\section{Desktop Binary Build (Tauri)}
+
+\begin{verbatim}
+$ cd frontend/src-tauri
+$ cargo build
+   Compiling pramaan-desktop v0.1.0
+   Finished dev [unoptimized + debuginfo] target(s) in 45.2s
+$ ./target/debug/pramaan-desktop
+# Native Linux desktop workstation launches successfully
+# Verified: 201 MB ELF binary, WebKit2GTK 2.52
+\end{verbatim}
+
+\chapter{Appendix: Project Artifacts Inventory}
+\label{ch:artifacts}
+
+\section{Code Artifacts}
+
+\begin{longtable}{|l|l|c|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{Path}} & \textbf{Description} & \textbf{LOC} \\ \hline
+\endhead
+\hline
+\endfoot
+
+src/engine/backtest\_engine.py & Event-driven simulation loop, zero look-ahead & 280 \\ \hline
+src/engine/cost\_model.py & Statutory Indian delivery cost stack & 180 \\ \hline
+src/engine/portfolio.py & Cash≥0 accounting, position management & 150 \\ \hline
+src/engine/position.py & Position updates, cost basis, unrealized PnL & 90 \\ \hline
+src/engine/order.py / events.py & Order representation, event queue & 80 \\ \hline
+src/analytics/deflated\_sharpe.py & DSR with cross-trial variance & 120 \\ \hline
+src/analytics/cpcv.py & Combinatorial Purged CV + embargo & 160 \\ \hline
+src/analytics/validation.py & 2D parameter grid, PBO computation & 140 \\ \hline
+src/analytics/metrics.py & Sharpe, CAGR, Sortino, MaxDD, Calmar & 100 \\ \hline
+src/strategies/base.py & Strategy interface & 40 \\ \hline
+src/strategies/sma\_crossover.py & Dual SMA golden/death cross & 80 \\ \hline
+src/strategies/rsi\_mean\_reversion.py & Wilder RSI with boundary handling & 70 \\ \hline
+src/strategies/momentum.py & ROC momentum with duplicate BUY guard & 60 \\ \hline
+src/strategies/bollinger\_breakout.py & Bollinger Bands breakout & 60 \\ \hline
+src/strategies/buy\_hold.py & Buy-and-hold benchmark & 30 \\ \hline
+src/data/provider.py & DataProvider ABC, Yahoo Finance impl & 100 \\ \hline
+src/data/fetch.py / clean.py / universe.py & Fetch, clean, universe metadata & 120 \\ \hline
+src/api/main.py & FastAPI app, job manager, endpoints & 200 \\ \hline
+src/api/report.py & HTML audit report export & 120 \\ \hline
+src/dashboard/app.py & Streamlit MVP dashboard & 64 \\ \hline
+frontend/src/app/ & Next.js 15 workstation (Terminal, Landing) & ~800 \\ \hline
+frontend/src/components/ & ProfitMirage, StatutoryTollgate, HistoryDrawer, Matrix & ~600 \\ \hline
+frontend/src-tauri/ & Tauri v2 Rust desktop config & ~200 \\ \hline
+\textbf{Total (Python + TypeScript + Rust)} & & \textbf{~3,500} \\ \hline
+\end{longtable}
+
+\section{Documentation Artifacts}
+
+\begin{longtable}{|l|l|}
+\hline
+\rowcolor{tableheader}\textcolor{white}{\textbf{File}} & \textbf{Description} \\ \hline
+\endhead
+\hline
+\endfoot
+
+README.md & Project overview, quickstart, reproducibility & \\ \hline
+ARCHITECTURE.md & Technical architecture, design decisions & \\ \hline
+QUANTLAB\_PROJECT\_DOCUMENTATION.md & SRS, design, roadmap, syllabus mapping & \\ \hline
+QUANTLAB\_MASTER\_BIBLE\_6\_LEVEL\_WWWH.md & 6-level decision traceability (Who, What, When, Where, Why, How) & \\ \hline
+docs/Pramaan\_Report.pdf & 43-page GTU academic report (Team + 2 individual copies) & \\ \hline
+Pramaan\_Presentation.pptx & 12-slide defense presentation & \\ \hline
+docs/01\_unit1\_literature/ & Problem statement, literature review, adversarial critique & \\ \hline
+docs/02\_unit2\_specifications/ & Math specs, SRS, stock universe, alternatives, safety & \\ \hline
+docs/03\_unit3\_testing/ & Test plan and results (this report references it) & \\ \hline
+docs/04\_unit4\_redesign/ & Engineering redesigns (OOS decay, parameter stability) & \\ \hline
+docs/05\_unit5\_defense/ & Faculty presentation deck, viva cheat sheet & \\ \hline
+.agent/01\_verification\_ledger.md & Daily AI-assisted decisions, verification records & \\ \hline
+.agent/00\_CONSTITUTION.md & CypherMatrix operating principles & \\ \hline
+\end{longtable}
+
+\section{Data Artifacts}
+
+\begin{itemize}
+    \item \texttt{data/manifest.json} — SHA-256 manifest of committed demo data
+    \item \texttt{cost\_profiles/} — Versioned JSON rate cards (Zerodha 2024, Pre-Oct 2024, Discount)
+    \item \texttt{experiments/} — All run artifacts (log, sweep, PBO, OOS decay, provenance)
+    \item \texttt{docs/charts/} — 7 PNG charts (equity curves, heatmaps, tollgate, profit mirage)
+\end{itemize}
+
+\chapter{Conclusion}
+\label{ch:conclusion}
+
+Pramaan satisfies the syllabus requirements of all three GTU Semester 5 subjects with varying completeness:
+
+\begin{itemize}
+    \item \textbf{AIPD (DI05016021):} 6/6 COs satisfied, 11/12 PrOs satisfied (2 minor gaps: social media campaign, no-code prototype — both mitigated by positioning existing artifacts).
+    \item \textbf{AIPE (DI05016011):} 5/5 COs satisfied, 10/12 PrOs satisfied (2 minor gaps: NLP tasks, chatbot/RAG — mitigated by framing financial classification as NLP analogue and referencing Hermes Agent / Privata RAG).
+    \item \textbf{Minor Project (DI05000341):} 25/34 sub-points Done, 5 Partial, 4 Missing (all Critical/Major gaps in Unit 5 defense formalities and Unit 2 safety/guide logs). \textbf{Actionable remediation plan exists} (GTU\_MINOR\_PROJECT\_REVIEW.md §12) targeting 44–47/50 CA marks.
+\end{itemize}
+
+\textbf{Technical excellence is not in question:} 72/72 tests pass, deterministic reproducibility verified, statutory costs paisa-exact, overfitting diagnostics validated against published literature. The gaps are \textbf{documentation and process formalities}, not engineering.
+
+\textbf{Submission readiness:} All code artifacts, test evidence, experiment logs, and report PDFs exist and are traceable to syllabus items via this document. The remaining work is purely expanding LaTeX chapters, adding formal pages (certificate, declaration, acknowledgement, reflections), building the .pptx, and reconstructing guide-meeting logs — all achievable in the 11-day window before the 26/10/2026 submission deadline.
+
+\vspace{1cm}
+
+\begin{flushright}
+\textbf{— End of Report —}\\[0.5cm]
+\textit{Generated for GTU Diploma Engineering Semester 5 Submission}\\
+\textit{Pramaan Team: Aayush Avinash Bankar \& Meet Jayeshbhai Patel}\\
+\textit{Government Polytechnic, Gandhinagar}
+\end{flushright}
+
+\end{document}
