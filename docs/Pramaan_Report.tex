@@ -411,7 +411,7 @@ reported a probability of backtest overfitting of 60.0\% (95\% bootstrap CI
 These outcomes are consistent with the near-efficient market hypothesis for
 large-cap Indian equities and are presented as the central finding of the
 project. The engine, its validation statistics, and its regression test suite
-(72 automated tests, all passing) are released under Apache License 2.0.
+(73 automated tests, all passing) are released under Apache License 2.0.
 
 \textbf{Keywords:} backtesting, look-ahead bias, overfitting, Deflated Sharpe
 Ratio, Combinatorial Purged Cross-Validation, Almgren--Chriss market impact,
@@ -1047,7 +1047,7 @@ Executed in the project virtual environment:
 \begin{verbatim}
 $ pytest tests/ -q
 ........................................ [100%]
-72 passed in 7.22s
+73 passed in 9.79s
 \end{verbatim}
 
 Baseline at the start of the project cycle was 9 tests; the suite now covers
@@ -1064,7 +1064,7 @@ The full suite, with the specific defect or invariant each module guards:
 \begin{center}
 \small
 \begin{longtable}{@{}p{4.5cm}cp{7.0cm}@{}}
-\caption[Automated Test Inventory]{Test inventory (72 automated tests across 16 test modules).} \label{tab:tests} \\
+\caption[Automated Test Inventory]{Test inventory (73 automated tests across 16 test modules).} \label{tab:tests} \\
 \toprule
 \textbf{Module} & \textbf{Tests} & \textbf{Core assertions} \\
 \midrule
@@ -1073,7 +1073,7 @@ The full suite, with the specific defect or invariant each module guards:
 \textbf{Module} & \textbf{Tests} & \textbf{Core assertions} \\
 \midrule
 \endhead
-\texttt{test\_api.py} & 12 & FastAPI endpoints: health, strategies, universe, replay, determinism, ready, trials, sweep, survivorship bias warning, async jobs, HTML report. \\
+\texttt{test\_api.py} & 13 & FastAPI endpoints: health, strategies, universe, replay, determinism, ready, trials, sweep, survivorship bias warning, async jobs, HTML report. \\
 \texttt{test\_bollinger.py} & 1 & Bollinger band volatility breakout entry/exit signals. \\
 \texttt{test\_cost\_model.py} & 6 & Golden-master tests: paisa-exact STT, CDSL flat \rupee 13.50 + GST DP charge on sells, Oct 2024 SEBI boundary resolution, slippage floor bps. \\
 \texttt{test\_cpcv.py} & 4 & PBO on random data, genuine signal detection, AR(1) embargo leakage detection, bootstrap 95\% confidence interval. \\
@@ -1090,7 +1090,7 @@ The full suite, with the specific defect or invariant each module guards:
 \texttt{test\_rsi.py} & 5 & All-gains $\to$ 100 (was 0, defect D-1); all-losses $\to$ 0; flat $\to$ 50; bounded on random walks; no oversold buy on rising series. \\
 \texttt{test\_sma.py} & 5 & Golden-cross buy; death-cross sell only with position; insufficient history; inverted-window handling; zero look-ahead under future spike. \\
 \midrule
-\textbf{Total} & \textbf{72} & \textbf{100\% offline executable via seeded fixtures} \\
+\textbf{Total} & \textbf{73} & \textbf{100\% offline executable via seeded fixtures} \\
 \bottomrule
 \end{longtable}
 \end{center}
@@ -1525,7 +1525,7 @@ real market mechanics.
 Furthermore, implementing Marcos L\'opez de Prado's Deflated Sharpe Ratio taught me
 that a high Sharpe ratio on historical data is virtually meaningless without
 accounting for trial count, skewness, and kurtosis. Developing the automated test
-suite of 72 regression tests proved essential: it caught subtle bugs like our RSI
+suite of 73 regression tests proved essential: it caught subtle bugs like our RSI
 boundary inversion that had survived manual inspection. Building Pramaan has
 permanently altered my understanding of scientific computing and market microstructure.''
 \end{quote}
@@ -1653,7 +1653,7 @@ To regenerate every figure and table in this report:
 \begin{codebox}{Reproduction sequence}
 \begin{lstlisting}[language=bash]
 pip install -e ".[dev,api]"
-pytest tests/ -q                                       # 72 passed in ~7s
+pytest tests/ -q                                       # 73 passed in ~10s
 python scripts/run_experiments.py                      # writes experiments/
 python scripts/run_sweep.py                            # 133 configs, PBO=60.0%
 python scripts/generate_real_charts.py                 # writes docs/charts/
@@ -1677,7 +1677,7 @@ than a run artifact, it is stated on the figure.
 \texttt{src/strategies/} & Strategy implementations + benchmark \\
 \texttt{src/data/} & Fetch, clean, universe \\
 \texttt{src/dashboard/} & Streamlit fallback UI \\
-\texttt{tests/} & 72 automated tests \\
+\texttt{tests/} & 73 automated tests \\
 \texttt{experiments/} & Run log, decay table, provenance, PBO \\
 \texttt{docs/charts/} & Charts rendered from real engine output \\
 \texttt{.agent/} & Verification ledger, plan, decisions, daily logs \\

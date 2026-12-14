@@ -3,10 +3,11 @@
 Pramaan CLI — Honest Backtesting Engine for Indian (NSE) Equities
 """
 import argparse
-import sys
 import json
+import sys
 import uuid
 from pathlib import Path
+
 
 def main():
     parser = argparse.ArgumentParser(
@@ -119,15 +120,15 @@ def cmd_fetch(args):
 
 def cmd_run(args):
     """Run a single backtest."""
-    from src.engine.backtest_engine import BacktestEngine
-    from src.engine.cost_model import load_cost_profile, IndianCostModel
-    from src.data.clean import load_and_clean_all
-    from src.strategies.sma_crossover import SMACrossoverStrategy
-    from src.strategies.rsi_mean_reversion import RSIMeanReversionStrategy
-    from src.strategies.momentum import MomentumStrategy
-    from src.strategies.bollinger_breakout import BollingerBreakoutStrategy
-    from src.strategies.bh_and_hold import BuyAndHoldStrategy
     from src.analytics.metrics import MetricsEngine
+    from src.data.clean import load_and_clean_all
+    from src.engine.backtest_engine import BacktestEngine
+    from src.engine.cost_model import IndianCostModel, load_cost_profile
+    from src.strategies.bh_and_hold import BuyAndHoldStrategy
+    from src.strategies.bollinger_breakout import BollingerBreakoutStrategy
+    from src.strategies.momentum import MomentumStrategy
+    from src.strategies.rsi_mean_reversion import RSIMeanReversionStrategy
+    from src.strategies.sma_crossover import SMACrossoverStrategy
 
     # Load data
     print("📊 Loading market data...")
@@ -245,8 +246,8 @@ def cmd_report(args):
 
 def cmd_demo(args):
     """Launch Streamlit AI Research Assistant demo (AIPD P10)."""
-    import subprocess
     import os
+    import subprocess
 
     demo_path = Path(__file__).parent / "demo" / "ai_research_assistant.py"
     if not demo_path.exists():

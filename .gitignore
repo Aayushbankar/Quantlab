@@ -51,3 +51,5 @@ dist/*.deb
 dist/*.tar.gz
 dist/pramaan-desktop
 
+SUBMISSION_BUNDLE/
+Pramaan_Submission_DI05000341.zip
